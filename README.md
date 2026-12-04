@@ -131,6 +131,7 @@
 | 数据库 | MySQL 9.2 |
 | 数据库连接 | SQLAlchemy + PyMySQL |
 | 交互式分析 | Jupyter Notebook |
+| 交互式 Dashboard | Streamlit + Plotly |
 
 ---
 
@@ -141,6 +142,7 @@ ecommerce-sales-analysis/
 ├── README.md                        # 项目说明（本文件）
 ├── requirements.txt                 # Python 依赖清单
 ├── .gitignore                       # Git 忽略规则
+├── app.py                           # 交互式 Dashboard（Streamlit）
 ├── data/
 │   ├── raw/                         # 原始数据（不提交）
 │   ├── processed/                   # 清洗后数据（不提交）
@@ -230,6 +232,14 @@ python scripts/build_notebooks.py     # 生成 notebooks
 ```powershell
 jupyter notebook notebooks/
 ```
+
+### 7. 启动交互式 Dashboard（Streamlit）
+
+```powershell
+streamlit run app.py
+```
+
+浏览器打开后，可通过左侧筛选器（日期范围、国家）交互式探索：KPI 指标卡、市场趋势、商品分析、客户 RFM 分层、时间分布等。
 
 ---
 
