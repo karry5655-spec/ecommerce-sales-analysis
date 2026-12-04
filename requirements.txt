@@ -1,0 +1,24 @@
+# ============================================================
+# E-commerce Sales Data Analysis - Python 依赖清单
+# 生成环境: Python 3.12.7 (Anaconda), Windows 11
+# 安装命令: pip install -r requirements.txt
+# ============================================================
+
+# --- 数据处理 ---
+pandas==2.2.2
+numpy==1.26.4
+
+# --- 数据可视化 ---
+matplotlib==3.9.2
+seaborn==0.13.2
+
+# --- Excel 读取 ---
+openpyxl==3.1.5
+
+# --- 数据库连接 (MySQL) ---
+SQLAlchemy==2.0.34
+PyMySQL==1.2.0
+
+# --- Jupyter Notebook ---
+jupyter==1.0.0
+notebook==7.2.2

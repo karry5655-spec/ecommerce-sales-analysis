@@ -1,0 +1,160 @@
+# E-commerce Sales Data Analysis
+
+**基于 SQL 与 Python 的电商销售数据分析**
+
+> 一个完整的企业级数据分析作品集项目：从 UCI 公开数据集入手，完成数据理解 → 数据清洗 → SQL 建模分析 → Python 探索性分析 → 数据可视化 → 商业分析报告的完整数据闭环。
+
+---
+
+## 项目简介
+
+本项目使用 UCI Machine Learning Repository 提供的 **Online Retail**（英国在线零售）交易数据集，对一家英国礼品零售商 2010-12 至 2011-12 的真实交易流水进行分析，回答以下核心业务问题：
+
+- 整体销售表现如何？（销售额、订单量、客单价）
+- 哪些商品、哪些国家贡献了主要营收？
+- 用户消费行为特征如何？（消费金额、购买频次、复购率）
+- 销售随时间呈现怎样的趋势与季节规律？
+
+> **重要口径说明**：原始数据集**只有销售金额相关字段（Quantity、UnitPrice），没有成本与利润字段**。因此本项目中「销售额」为 `Quantity × UnitPrice` 计算所得，**不构成利润结论**，文中不做任何利润推断。
+
+---
+
+## 技术栈
+
+| 层 | 技术 |
+|----|------|
+| 语言 | Python 3.12、SQL |
+| 数据处理 | Pandas、NumPy |
+| 数据可视化 | Matplotlib、Seaborn |
+| 数据库 | MySQL 9.2 |
+| 数据库连接 | SQLAlchemy + PyMySQL |
+| 交互式分析 | Jupyter Notebook |
+
+---
+
+## 项目目录结构
+
+```
+ecommerce-sales-analysis/
+├── README.md                        # 项目说明（本文件）
+├── requirements.txt                 # Python 依赖清单
+├── .gitignore                       # Git 忽略规则
+├── data/
+│   ├── raw/                         # 原始数据（不提交）
+│   ├── processed/                   # 清洗后数据（不提交）
+│   └── README.md                    # 数据说明与下载指引
+├── sql/
+│   ├── 01_database_setup.sql        # 建库建表
+│   ├── 02_data_exploration.sql      # 数据探索
+│   ├── 03_data_cleaning.sql         # SQL 数据清洗
+│   ├── 04_sales_analysis.sql        # 销售分析
+│   ├── 05_product_analysis.sql      # 商品分析
+│   ├── 06_customer_analysis.sql     # 用户分析
+│   └── 07_time_analysis.sql         # 时间分析
+├── notebooks/
+│   ├── 01_data_understanding.ipynb  # 数据理解
+│   ├── 02_data_cleaning.ipynb       # 数据清洗
+│   ├── 03_exploratory_analysis.ipynb# 探索性分析
+│   ├── 04_customer_analysis.ipynb   # 用户分析
+│   └── 05_data_visualization.ipynb  # 数据可视化
+├── src/
+│   ├── data_loader.py               # 数据加载
+│   ├── data_cleaning.py             # 数据清洗流水线
+│   ├── db.py                        # MySQL 连接封装
+│   ├── db_import.py                 # 清洗后数据导入 MySQL
+│   └── analysis.py                  # 分析函数 + 可视化
+├── scripts/
+│   └── build_notebooks.py           # 程序化生成 notebooks
+├── visualizations/                  # 可视化 PNG 输出
+├── reports/
+│   └── final_analysis_report.md     # 最终商业分析报告
+└── docs/
+    ├── data_dictionary.md           # 数据字典
+    └── data_analyst_interview_questions.md  # 面试准备文档
+```
+
+---
+
+## 数据来源
+
+- **数据集**：Online Retail
+- **来源**：UCI Machine Learning Repository
+- **地址**：<https://archive.ics.uci.edu/dataset/352/online+retail>
+- **原始文件**：`Online Retail.xlsx`（约 54 万行，8 个字段）
+
+**字段**：`InvoiceNo`（订单号）、`StockCode`（商品编号）、`Description`（商品描述）、`Quantity`（数量）、`InvoiceDate`（订单日期）、`UnitPrice`（单价）、`CustomerID`（客户编号）、`Country`（国家）。
+
+---
+
+## 快速开始
+
+### 1. 环境准备
+
+```powershell
+# 安装 Python 依赖
+pip install -r requirements.txt
+```
+
+### 2. 下载数据
+
+按 `data/README.md` 的说明，将 `Online Retail.xlsx` 放入 `data/raw/` 目录。
+
+### 3. 运行清洗流水线
+
+```powershell
+python src/data_cleaning.py
+```
+
+### 4. MySQL 建库与导入
+
+```powershell
+# 建库建表
+mysql -u root -p < sql/01_database_setup.sql
+# 导入清洗后数据（幂等：先清空再导入）
+python src/db_import.py
+# 建有效销售视图 + 运行分析 SQL
+mysql -u root -p < sql/03_data_cleaning.sql
+mysql -u root -p < sql/04_sales_analysis.sql
+```
+
+### 5. 生成可视化与报告
+
+```powershell
+python src/analysis.py                # 输出核心指标 + 可视化 PNG
+python scripts/build_notebooks.py     # 生成 notebooks
+```
+
+### 6. 启动 Jupyter 分析
+
+```powershell
+jupyter notebook notebooks/
+```
+
+---
+
+## 主要分析结果
+
+> 完整分析见 `reports/final_analysis_report.md`，以下为核心结论（均为真实运行结果）。
+
+| 指标 | 数值 |
+|------|------|
+| 总销售额（有效销售） | **£10,255,121.13** |
+| 有效订单数 | 19,787 笔 |
+| 客单价（中位数） | £302.25 |
+| 可识别客户数 | 4,335 位 |
+| 客户复购率 | **65.28%** |
+| 英国营收占比 | **85.10%** |
+
+**一句话结论**：这是一门以英国本土为核心、强依赖高频复购客户、并在圣诞季（11 月）集中爆发的礼品零售生意。
+
+- **市场**：英国贡献 85% 营收；荷兰、澳大利亚、日本客单价是英国的 4–6 倍（高价值跨境客户）。
+- **商品**：1–5 英镑价位带贡献 66% 营收；前 20% 商品贡献 78% 营收（典型二八）。
+- **客户**：65% 复购率、人均 4.25 次下单；101 位鲸鱼客户（>£10k）贡献约 41% 已知客户营收。
+- **时间**：9–11 月连续增长、11 月达峰值 £145.3 万；**周六零销售**；工作日上午为交易高峰。
+
+---
+
+## 许可与声明
+
+- 数据集版权归 UCI 与原作者所有，本项目仅用于学习与求职作品集展示，不用于商业用途。
+- 本项目所有分析结论均来自真实运行结果，未做任何数据伪造或结果编造。
